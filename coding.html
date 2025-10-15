@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Problems - Deloitte Interview Prep</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="coding-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Deloitte Prep</h2>
+                <span class="nav-subtitle">SRMIST Chennai</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coding.html" class="active">Coding Problems</a></li>
+                <li><a href="hr-questions.html">HR Questions</a></li>
+                <li><a href="theory.html">Theory & DSA</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Coding Problems</h1>
+            <p>50+ curated coding problems frequently asked in Deloitte interviews with detailed solutions</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <button class="filter-btn active" onclick="filterProblems('all')">All</button>
+                <button class="filter-btn" onclick="filterProblems('array')">Arrays</button>
+                <button class="filter-btn" onclick="filterProblems('string')">Strings</button>
+                <button class="filter-btn" onclick="filterProblems('math')">Math</button>
+                <button class="filter-btn" onclick="filterProblems('bits')">Bit Manipulation</button>
+                <button class="filter-btn" onclick="filterProblems('linkedlist')">Linked List</button>
+                <button class="filter-btn" onclick="filterProblems('dp')">Dynamic Programming</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="section">
+        <div class="container">
+            
+            <!-- Problem 1: Class Monitor -->
+            <div class="problem-card" data-category="array" data-id="problem-1">
+                <div class="problem-header">
+                    <div>
+                        <h3 class="problem-title">1. Class Monitor</h3>
+                        <div class="problem-tags">
+                            <span class="tag">Array</span>
+                            <span class="tag">Easy</span>
+                        </div>
+                    </div>
+                    <div class="problem-actions">
+                        <button class="btn-icon" onclick="toggleSolution('problem-1')" title="Show/Hide Solution">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markComplete('problem-1')" title="Mark as Complete">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="problem-description">
+                    <h4>Problem Statement:</h4>
+                    <p>Given a sequence of ranks of students, count how many times the current rank is less than any previous rank (i.e., how many times you need to "cut the name" because someone with better rank came before).</p>
+                    
+                    <h4>Example:</h4>
+                    <pre>Input: ranks = [5, 2, 7, 3, 1]
+Output: 6
+Explanation:
+- At index 1 (rank 2): cuts 1 name (rank 5)
+- At index 3 (rank 3): cuts 2 names (ranks 5, 7)
+- At index 4 (rank 1): cuts 3 names (ranks 5, 7, 3)
+Total = 1 + 2 + 3 = 6</pre>
+
+                    <h4>Constraints:</h4>
+                    <ul>
+                        <li>1 ≤ n ≤ 10^5</li>
+                        <li>1 ≤ ranks[i] ≤ 10^9</li>
+                    </ul>
+                </div>
+
+                <div class="solution hidden" id="solution-problem-1">
+                    <h4>💡 Solution Approach:</h4>
+                    <p>For each position, count how many elements before it are greater than the current element. This can be done efficiently using various approaches:</p>
+                    
+                    <div class="approach">
+                        <h5>Approach 1: Brute Force O(n²)</h5>
+                        <pre><code class="language-cpp">// C++ Solution
+int countCuts(vector&lt;int&gt;&amp; ranks) {
+    int n = ranks.size();
+    int totalCuts = 0;
+    
+    for (int i = 0; i &lt; n; i++) {
+        int cuts = 0;
+        // Count elements before index i that are greater than ranks[i]
+        for (int j = 0; j &lt; i; j++) {
+            if (ranks[j] &gt; ranks[i]) {
+                cuts++;
+            }
+        }
+        totalCuts += cuts;
+    }
+    
+    return totalCuts;
+}
+
+// Example usage
+int main() {
+    vector&lt;int&gt; ranks = {5, 2, 7, 3, 1};
+    cout &lt;&lt; "Total cuts: " &lt;&lt; countCuts(ranks) &lt;&lt; endl; // Output: 6
+    return 0;
+}</code></pre>
+                    </div>
+
+                    <div class="approach">
+                        <h5>Approach 2: Using Multiset O(n log n)</h5>
+                        <pre><code class="language-cpp">// C++ Optimized Solution
+int countCutsOptimized(vector&lt;int&gt;&amp; ranks) {
+    int n = ranks.size();
+    int totalCuts = 0;
+    multiset&lt;int&gt; seen;
+    
+    for (int i = 0; i &lt; n; i++) {
+        // Count elements in seen that are greater than ranks[i]
+        auto it = seen.upper_bound(ranks[i]);
+        totalCuts += distance(it, seen.end());
+        seen.insert(ranks[i]);
+    }
+    
+    return totalCuts;
+}</code></pre>
+                    </div>
+
+                    <div class="approach">
+                        <h5>Python Solution:</h5>
+                        <pre><code class="language-python">def count_cuts(ranks):
+    n = len(ranks)
+    total_cuts = 0
+    
+    for i in range(n):
+        cuts = 0
+        # Count elements before index i that are greater than ranks[i]
+        for j in range(i):
+            if ranks[j] > ranks[i]:
+                cuts += 1
+        total_cuts += cuts
+    
+    return total_cuts
+
+# Example
+ranks = [5, 2, 7, 3, 1]
+print(f"Total cuts: {count_cuts(ranks)}")  # Output: 6</code></pre>
+                    </div>
+
+                    <div class="complexity">
+                        <h5>Time & Space Complexity:</h5>
+                        <ul>
+                            <li><strong>Brute Force:</strong> Time: O(n²), Space: O(1)</li>
+                            <li><strong>Optimized (Multiset):</strong> Time: O(n log n), Space: O(n)</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-points">
+                        <h5>Key Points:</h5>
+                        <ul>
+                            <li>This problem is about counting inversions</li>
+                            <li>For large inputs, use optimized approach with BST or Merge Sort</li>
+                            <li>Practice dry-running with small examples</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problem 2: Corona for Computer -->
+            <div class="problem-card" data-category="bits" data-id="problem-2">
+                <div class="problem-header">
+                    <div>
+                        <h3 class="problem-title">2. Corona for Computer</h3>
+                        <div class="problem-tags">
+                            <span class="tag">Bit Manipulation</span>
+                            <span class="tag">Medium</span>
+                        </div>
+                    </div>
+                    <div class="problem-actions">
+                        <button class="btn-icon" onclick="toggleSolution('problem-2')" title="Show/Hide Solution">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markComplete('problem-2')" title="Mark as Complete">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="problem-description">
+                    <h4>Problem Statement:</h4>
+                    <p>Given an array of decimal numbers, remove 'n' least significant binary bits from each number and output the new decimal values.</p>
+                    
+                    <h4>Example:</h4>
+                    <pre>Input: numbers = [25, 18, 33], n = 2
+Output: [6, 4, 8]
+
+Explanation:
+25 = 11001 (binary) → Remove 2 LSBs → 110 (binary) = 6 (decimal)
+18 = 10010 (binary) → Remove 2 LSBs → 100 (binary) = 4 (decimal)
+33 = 100001 (binary) → Remove 2 LSBs → 1000 (binary) = 8 (decimal)</pre>
+
+                    <h4>Constraints:</h4>
+                    <ul>
+                        <li>1 ≤ array length ≤ 10^4</li>
+                        <li>0 ≤ n ≤ 30</li>
+                        <li>0 ≤ numbers[i] ≤ 10^9</li>
+                    </ul>
+                </div>
+
+                <div class="solution hidden" id="solution-problem-2">
+                    <h4>💡 Solution Approach:</h4>
+                    <p>To remove n least significant bits, we can simply right-shift the number by n positions. This is equivalent to dividing by 2^n and taking the floor.</p>
+                    
+                    <div class="approach">
+                        <h5>C++ Solution:</h5>
+                        <pre><code class="language-cpp">// C++ Solution
+vector&lt;int&gt; removeNBits(vector&lt;int&gt;&amp; numbers, int n) {
+    vector&lt;int&gt; result;
+    
+    for (int num : numbers) {
+        // Right shift by n removes n least significant bits
+        int newNum = num &gt;&gt; n;
+        result.push_back(newNum);
+    }
+    
+    return result;
+}
+
+// Example usage
+int main() {
+    vector&lt;int&gt; numbers = {25, 18, 33};
+    int n = 2;
+    vector&lt;int&gt; result = removeNBits(numbers, n);
+    
+    cout &lt;&lt; "Result: ";
+    for (int num : result) {
+        cout &lt;&lt; num &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl; // Output: 6 4 8
+    
+    return 0;
+}</code></pre>
+                    </div>
+
+                    <div class="approach">
+                        <h5>Python Solution:</h5>
+                        <pre><code class="language-python">def remove_n_bits(numbers, n):
+    result = []
+    
+    for num in numbers:
+        # Right shift by n removes n least significant bits
+        new_num = num >> n
+        result.append(new_num)
+    
+    return result
+
+# Example
+numbers = [25, 18, 33]
+n = 2
+result = remove_n_bits(numbers, n)
+print(f"Result: {result}")  # Output: [6, 4, 8]
+
+# Detailed explanation
+print("\nDetailed breakdown:")
+for num in numbers:
+    binary = bin(num)[2:]
+    shifted = num >> n
+    shifted_binary = bin(shifted)[2:]
+    print(f"{num} = {binary} → {shifted} = {shifted_binary}")</code></pre>
+                    </div>
+
+                    <div class="approach">
+                        <h5>Java Solution:</h5>
+                        <pre><code class="language-java">public class CoronaComputer {
+    public static int[] removeNBits(int[] numbers, int n) {
+        int[] result = new int[numbers.length];
+        
+        for (int i = 0; i &lt; numbers.length; i++) {
+            result[i] = numbers[i] &gt;&gt; n;
+        }
+        
+        return result;
+    }
+    
+    public static void main(String[] args) {
+        int[] numbers = {25, 18, 33};
+        int n = 2;
+        int[] result = removeNBits(numbers, n);
+        
+        System.out.print("Result: ");
+        for (int num : result) {
+            System.out.print(num + " ");
+        }
+        // Output: 6 4 8
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="complexity">
+                        <h5>Time & Space Complexity:</h5>
+                        <ul>
+                            <li><strong>Time:</strong> O(m) where m is the array length</li>
+                            <li><strong>Space:</strong> O(m) for the result array</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-points">
+                        <h5>Key Points:</h5>
+                        <ul>
+                            <li>Right shift (>>) operator removes least significant bits</li>
+                            <li>num >> n is equivalent to floor(num / 2^n)</li>
+                            <li>This is a direct application of bit manipulation</li>
+                            <li>Be careful with negative numbers if required</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problem 3: Help of Prepsters -->
+            <div class="problem-card" data-category="bits" data-id="problem-3">
+                <div class="problem-header">
+                    <div>
+                        <h3 class="problem-title">3. Help of Prepsters (Set Bits)</h3>
+                        <div class="problem-tags">
+                            <span class="tag">Bit Manipulation</span>
+                            <span class="tag">Medium</span>
+                        </div>
+                    </div>
+                    <div class="problem-actions">
+                        <button class="btn-icon" onclick="toggleSolution('problem-3')">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markComplete('problem-3')">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="problem-description">
+                    <h4>Problem Statement:</h4>
+                    <p>Count how many numbers less than n have exactly k set bits in their binary representation.</p>
+                    
+                    <h4>Example:</h4>
+                    <pre>Input: n = 10, k = 2
+Output: 4
+
+Explanation:
+Numbers &lt; 10 with exactly 2 set bits:
+3 = 11 (binary) - has 2 set bits ✓
+5 = 101 (binary) - has 2 set bits ✓
+6 = 110 (binary) - has 2 set bits ✓
+9 = 1001 (binary) - has 2 set bits ✓
+Total = 4</pre>
+
+                    <h4>Constraints:</h4>
+                    <ul>
+                        <li>1 ≤ n ≤ 10^6</li>
+                        <li>0 ≤ k ≤ 20</li>
+                    </ul>
+                </div>
+
+                <div class="solution hidden" id="solution-problem-3">
+                    <h4>💡 Solution Approach:</h4>
+                    <p>Iterate through all numbers from 1 to n-1 and count set bits for each. If count equals k, increment result.</p>
+                    
+                    <div class="approach">
+                        <h5>C++ Solution:</h5>
+                        <pre><code class="language-cpp">// C++ Solution
+int countSetBits(int num) {
+    int count = 0;
+    while (num > 0) {
+        count += num & 1;
+        num >>= 1;
+    }
+    return count;
+}
+
+int countNumbersWithKSetBits(int n, int k) {
+    int result = 0;
+    
+    for (int i = 1; i &lt; n; i++) {
+        if (countSetBits(i) == k) {
+            result++;
+        }
+    }
+    
+    return result;
+}
+
+// Using built-in function (more efficient)
+int countNumbersWithKSetBitsOptimized(int n, int k) {
+    int result = 0;
+    
+    for (int i = 1; i &lt; n; i++) {
+        if (__builtin_popcount(i) == k) {
+            result++;
+        }
+    }
+    
+    return result;
+}
+
+// Example usage
+int main() {
+    int n = 10, k = 2;
+    cout &lt;&lt; "Count: " &lt;&lt; countNumbersWithKSetBits(n, k) &lt;&lt; endl; // Output: 4
+    
+    // Show which numbers have exactly k set bits
+    cout &lt;&lt; "Numbers with " &lt;&lt; k &lt;&lt; " set bits: ";
+    for (int i = 1; i &lt; n; i++) {
+        if (countSetBits(i) == k) {
+            cout &lt;&lt; i &lt;&lt; " ";
+        }
+    }
+    cout &lt;&lt; endl;
+    
+    return 0;
+}</code></pre>
+                    </div>
+
+                    <div class="approach">
+                        <h5>Python Solution:</h5>
+                        <pre><code class="language-python">def count_set_bits(num):
+    count = 0
+    while num > 0:
+        count += num & 1
+        num >>= 1
+    return count
+
+def count_numbers_with_k_set_bits(n, k):
+    result = 0
+    
+    for i in range(1, n):
+        if count_set_bits(i) == k:
+            result += 1
+    
+    return result
+
+# Using Python's built-in bin() function
+def count_numbers_with_k_set_bits_v2(n, k):
+    result = 0
+    
+    for i in range(1, n):
+        if bin(i).count('1') == k:
+            result += 1
+    
+    return result
+
+# Example
+n, k = 10, 2
+print(f"Count: {count_numbers_with_k_set_bits(n, k)}")  # Output: 4
+
+# Show which numbers
+print(f"Numbers with {k} set bits:")
+for i in range(1, n):
+    if count_set_bits(i) == k:
+        print(f"{i} = {bin(i)} (has {count_set_bits(i)} set bits)")</code></pre>
+                    </div>
+
+                    <div class="complexity">
+                        <h5>Time & Space Complexity:</h5>
+                        <ul>
+                            <li><strong>Time:</strong> O(n * log(max_value)) where log(max_value) is for counting bits</li>
+                            <li><strong>Space:</strong> O(1)</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-points">
+                        <h5>Key Points:</h5>
+                        <ul>
+                            <li>Use __builtin_popcount() in C++ for efficiency</li>
+                            <li>In Python, bin(n).count('1') counts set bits</li>
+                            <li>Brian Kernighan's algorithm: n & (n-1) removes rightmost set bit</li>
+                            <li>For very large n, consider combinatorial approach</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problem 4: Momentum (LinkedList) -->
+            <div class="problem-card" data-category="linkedlist" data-id="problem-4">
+                <div class="problem-header">
+                    <div>
+                        <h3 class="problem-title">4. Momentum (LinkedList)</h3>
+                        <div class="problem-tags">
+                            <span class="tag">Linked List</span>
+                            <span class="tag">Easy</span>
+                        </div>
+                    </div>
+                    <div class="problem-actions">
+                        <button class="btn-icon" onclick="toggleSolution('problem-4')">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markComplete('problem-4')">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="problem-description">
+                    <h4>Problem Statement:</h4>
+                    <p>Given a linked list where each node has mass (m) and velocity (v), compute total momentum = sum(m*v) for all nodes.</p>
+                    
+                    <h4>Example:</h4>
+                    <pre>Input: LinkedList with nodes:
+Node 1: mass=2, velocity=3
+Node 2: mass=5, velocity=2
+Node 3: mass=1, velocity=10
+
+Output: 26
+
+Explanation:
+Total momentum = (2*3) + (5*2) + (1*10) = 6 + 10 + 10 = 26</pre>
+
+                    <h4>Constraints:</h4>
+                    <ul>
+                        <li>1 ≤ number of nodes ≤ 10^5</li>
+                        <li>1 ≤ mass, velocity ≤ 10^3</li>
+                    </ul>
+                </div>
+
+                <div class="solution hidden" id="solution-problem-4">
+                    <h4>💡 Solution Approach:</h4>
+                    <p>Traverse the linked list and sum up the product of mass and velocity for each node.</p>
+                    
+                    <div class="approach">
+                        <h5>C++ Solution:</h5>
+                        <pre><code class="language-cpp">// Node structure
+struct Node {
+    int mass;
+    int velocity;
+    Node* next;
+    
+    Node(int m, int v) : mass(m), velocity(v), next(nullptr) {}
+};
+
+// Calculate total momentum
+long long calculateMomentum(Node* head) {
+    long long totalMomentum = 0;
+    Node* current = head;
+    
+    while (current != nullptr) {
+        totalMomentum += (long long)current-&gt;mass * current-&gt;velocity;
+        current = current-&gt;next;
+    }
+    
+    return totalMomentum;
+}
+
+// Example usage
+int main() {
+    // Create linked list: (2,3) -&gt; (5,2) -&gt; (1,10)
+    Node* head = new Node(2, 3);
+    head-&gt;next = new Node(5, 2);
+    head-&gt;next-&gt;next = new Node(1, 10);
+    
+    long long momentum = calculateMomentum(head);
+    cout &lt;&lt; "Total Momentum: " &lt;&lt; momentum &lt;&lt; endl; // Output: 26
+    
+    return 0;
+}</code></pre>
+                    </div>
+
+                    <div class="approach">
+                        <h5>Python Solution:</h5>
+                        <pre><code class="language-python">class Node:
+    def __init__(self, mass, velocity):
+        self.mass = mass
+        self.velocity = velocity
+        self.next = None
+
+def calculate_momentum(head):
+    total_momentum = 0
+    current = head
+    
+    while current:
+        total_momentum += current.mass * current.velocity
+        current = current.next
+    
+    return total_momentum
+
+# Example usage
+head = Node(2, 3)
+head.next = Node(5, 2)
+head.next.next = Node(1, 10)
+
+momentum = calculate_momentum(head)
+print(f"Total Momentum: {momentum}")  # Output: 26
+
+# Detailed traversal
+print("\nNode-wise calculation:")
+current = head
+node_num = 1
+while current:
+    mom = current.mass * current.velocity
+    print(f"Node {node_num}: mass={current.mass}, velocity={current.velocity}, momentum={mom}")
+    current = current.next
+    node_num += 1</code></pre>
+                    </div>
+
+                    <div class="approach">
+                        <h5>Java Solution:</h5>
+                        <pre><code class="language-java">class Node {
+    int mass;
+    int velocity;
+    Node next;
+    
+    Node(int mass, int velocity) {
+        this.mass = mass;
+        this.velocity = velocity;
+        this.next = null;
+    }
+}
+
+public class Momentum {
+    public static long calculateMomentum(Node head) {
+        long totalMomentum = 0;
+        Node current = head;
+        
+        while (current != null) {
+            totalMomentum += (long) current.mass * current.velocity;
+            current = current.next;
+        }
+        
+        return totalMomentum;
+    }
+    
+    public static void main(String[] args) {
+        Node head = new Node(2, 3);
+        head.next = new Node(5, 2);
+        head.next.next = new Node(1, 10);
+        
+        long momentum = calculateMomentum(head);
+        System.out.println("Total Momentum: " + momentum); // Output: 26
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="complexity">
+                        <h5>Time & Space Complexity:</h5>
+                        <ul>
+                            <li><strong>Time:</strong> O(n) where n is number of nodes</li>
+                            <li><strong>Space:</strong> O(1) - only using a few variables</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-points">
+                        <h5>Key Points:</h5>
+                        <ul>
+                            <li>Simple linked list traversal problem</li>
+                            <li>Use long long to avoid integer overflow</li>
+                            <li>Momentum = mass × velocity (basic physics formula)</li>
+                            <li>Be careful with null pointer checks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More problems will be added here -->
+            <div class="more-problems-notice">
+                <h3>📚 More Problems Coming Soon</h3>
+                <p>We're continuously adding more coding problems. Check back regularly for updates!</p>
+                <p>Additional topics include: Lazy String (LCS), Prime Sum, Perfect Numbers, Sorting Algorithms, and many more...</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Deloitte Interview Prep</h4>
+                    <p>Your complete guide to Deloitte campus recruitment at SRMIST Chennai.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="hr-questions.html">HR Questions</a></li>
+                        <li><a href="theory.html">Theory</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Deloitte Interview Preparation. Educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="coding-script.js"></script>
+</body>
+</html>

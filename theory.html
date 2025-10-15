@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theory & DSA - Deloitte Interview Prep</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theory-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Deloitte Prep</h2>
+                <span class="nav-subtitle">SRMIST Chennai</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coding.html">Coding Problems</a></li>
+                <li><a href="hr-questions.html">HR Questions</a></li>
+                <li><a href="theory.html" class="active">Theory & DSA</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Theory & Data Structures</h1>
+            <p>Master fundamental concepts with detailed explanations and visual examples</p>
+        </div>
+    </section>
+
+    <!-- Quick Navigation -->
+    <section class="topic-nav">
+        <div class="container">
+            <div class="topic-nav-grid">
+                <a href="#arrays" class="topic-nav-item">Arrays & Strings</a>
+                <a href="#linkedlist" class="topic-nav-item">Linked Lists</a>
+                <a href="#stacks" class="topic-nav-item">Stacks & Queues</a>
+                <a href="#trees" class="topic-nav-item">Trees</a>
+                <a href="#graphs" class="topic-nav-item">Graphs</a>
+                <a href="#sorting" class="topic-nav-item">Sorting</a>
+                <a href="#searching" class="topic-nav-item">Searching</a>
+                <a href="#dp" class="topic-nav-item">Dynamic Programming</a>
+                <a href="#complexity" class="topic-nav-item">Complexity Analysis</a>
+                <a href="#oop" class="topic-nav-item">OOP Concepts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+
+            <!-- Arrays & Strings -->
+            <div class="theory-topic" id="arrays" data-topic-id="topic-arrays">
+                <div class="topic-header">
+                    <h2>📊 Arrays & Strings</h2>
+                    <button class="btn-icon" onclick="markTopicComplete('topic-arrays')">
+                        <span>✓</span>
+                    </button>
+                </div>
+
+                <div class="topic-content">
+                    <h3>What is an Array?</h3>
+                    <p>An array is a collection of elements stored at contiguous memory locations. It's one of the most fundamental data structures.</p>
+
+                    <div class="concept-box">
+                        <h4>Key Characteristics:</h4>
+                        <ul>
+                            <li><strong>Fixed Size:</strong> Size is determined at creation (in most languages)</li>
+                            <li><strong>Homogeneous:</strong> All elements are of the same type</li>
+                            <li><strong>Random Access:</strong> O(1) time to access any element by index</li>
+                            <li><strong>Contiguous Memory:</strong> Elements stored sequentially</li>
+                        </ul>
+                    </div>
+
+                    <div class="visual-example">
+                        <h4>Visual Representation:</h4>
+                        <div class="array-visual">
+                            <div class="array-element">
+                                <div class="element-value">10</div>
+                                <div class="element-index">0</div>
+                            </div>
+                            <div class="array-element">
+                                <div class="element-value">20</div>
+                                <div class="element-index">1</div>
+                            </div>
+                            <div class="array-element">
+                                <div class="element-value">30</div>
+                                <div class="element-index">2</div>
+                            </div>
+                            <div class="array-element">
+                                <div class="element-value">40</div>
+                                <div class="element-index">3</div>
+                            </div>
+                            <div class="array-element">
+                                <div class="element-value">50</div>
+                                <div class="element-index">4</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Common Operations:</h4>
+                        <pre><code>// Declaration and Initialization
+int arr[5] = {10, 20, 30, 40, 50};
+
+// Access element: O(1)
+int value = arr[2];  // Returns 30
+
+// Update element: O(1)
+arr[2] = 35;
+
+// Traverse array: O(n)
+for (int i = 0; i &lt; 5; i++) {
+    cout &lt;&lt; arr[i] &lt;&lt; " ";
+}
+
+// Search element: O(n)
+int target = 30;
+for (int i = 0; i &lt; 5; i++) {
+    if (arr[i] == target) {
+        // Found at index i
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="complexity-table">
+                        <h4>Time Complexity:</h4>
+                        <table>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Time Complexity</th>
+                            </tr>
+                            <tr>
+                                <td>Access by Index</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Search (unsorted)</td>
+                                <td>O(n)</td>
+                            </tr>
+                            <tr>
+                                <td>Insert at End</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Insert at Beginning/Middle</td>
+                                <td>O(n)</td>
+                            </tr>
+                            <tr>
+                                <td>Delete</td>
+                                <td>O(n)</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="important-problems">
+                        <h4>Important Array Problems:</h4>
+                        <ul>
+                            <li>Two Sum Problem</li>
+                            <li>Maximum Subarray (Kadane's Algorithm)</li>
+                            <li>Rotate Array</li>
+                            <li>Find Duplicates</li>
+                            <li>Merge Two Sorted Arrays</li>
+                            <li>Remove Duplicates from Sorted Array</li>
+                            <li>Best Time to Buy and Sell Stock</li>
+                        </ul>
+                    </div>
+
+                    <h3>Strings</h3>
+                    <p>Strings are sequences of characters. In C++, they can be represented as character arrays or using the string class.</p>
+
+                    <div class="code-example">
+                        <h4>String Operations:</h4>
+                        <pre><code>// C++ String Operations
+string str = "Hello";
+
+// Length: O(1)
+int len = str.length();
+
+// Access character: O(1)
+char ch = str[0];
+
+// Concatenation: O(n)
+string result = str + " World";
+
+// Substring: O(n)
+string sub = str.substr(1, 3);  // "ell"
+
+// Find: O(n*m)
+int pos = str.find("ll");
+
+// Reverse: O(n)
+reverse(str.begin(), str.end());
+
+// Compare: O(n)
+if (str1 == str2) { }</code></pre>
+                    </div>
+
+                    <div class="important-problems">
+                        <h4>Important String Problems:</h4>
+                        <ul>
+                            <li>Reverse a String</li>
+                            <li>Check Palindrome</li>
+                            <li>Anagram Detection</li>
+                            <li>Longest Common Prefix</li>
+                            <li>String Pattern Matching</li>
+                            <li>Valid Parentheses</li>
+                            <li>Longest Substring Without Repeating Characters</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linked Lists -->
+            <div class="theory-topic" id="linkedlist" data-topic-id="topic-linkedlist">
+                <div class="topic-header">
+                    <h2>🔗 Linked Lists</h2>
+                    <button class="btn-icon" onclick="markTopicComplete('topic-linkedlist')">
+                        <span>✓</span>
+                    </button>
+                </div>
+
+                <div class="topic-content">
+                    <h3>What is a Linked List?</h3>
+                    <p>A linked list is a linear data structure where elements are stored in nodes. Each node contains data and a reference (pointer) to the next node.</p>
+
+                    <div class="concept-box">
+                        <h4>Types of Linked Lists:</h4>
+                        <ul>
+                            <li><strong>Singly Linked List:</strong> Each node points to the next node</li>
+                            <li><strong>Doubly Linked List:</strong> Each node points to both next and previous nodes</li>
+                            <li><strong>Circular Linked List:</strong> Last node points back to the first node</li>
+                        </ul>
+                    </div>
+
+                    <div class="visual-example">
+                        <h4>Singly Linked List Structure:</h4>
+                        <div class="linkedlist-visual">
+                            <div class="ll-node">
+                                <div class="ll-data">10</div>
+                                <div class="ll-pointer">→</div>
+                            </div>
+                            <div class="ll-node">
+                                <div class="ll-data">20</div>
+                                <div class="ll-pointer">→</div>
+                            </div>
+                            <div class="ll-node">
+                                <div class="ll-data">30</div>
+                                <div class="ll-pointer">→</div>
+                            </div>
+                            <div class="ll-null">NULL</div>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Node Structure & Basic Operations:</h4>
+                        <pre><code>// Node Structure
+struct Node {
+    int data;
+    Node* next;
+    
+    Node(int val) : data(val), next(nullptr) {}
+};
+
+// Insert at Beginning: O(1)
+void insertAtBeginning(Node*& head, int value) {
+    Node* newNode = new Node(value);
+    newNode-&gt;next = head;
+    head = newNode;
+}
+
+// Insert at End: O(n)
+void insertAtEnd(Node*& head, int value) {
+    Node* newNode = new Node(value);
+    if (!head) {
+        head = newNode;
+        return;
+    }
+    Node* temp = head;
+    while (temp-&gt;next) {
+        temp = temp-&gt;next;
+    }
+    temp-&gt;next = newNode;
+}
+
+// Delete a Node: O(n)
+void deleteNode(Node*& head, int value) {
+    if (!head) return;
+    
+    if (head-&gt;data == value) {
+        Node* temp = head;
+        head = head-&gt;next;
+        delete temp;
+        return;
+    }
+    
+    Node* current = head;
+    while (current-&gt;next && current-&gt;next-&gt;data != value) {
+        current = current-&gt;next;
+    }
+    
+    if (current-&gt;next) {
+        Node* temp = current-&gt;next;
+        current-&gt;next = current-&gt;next-&gt;next;
+        delete temp;
+    }
+}
+
+// Traverse: O(n)
+void printList(Node* head) {
+    while (head) {
+        cout &lt;&lt; head-&gt;data &lt;&lt; " -&gt; ";
+        head = head-&gt;next;
+    }
+    cout &lt;&lt; "NULL" &lt;&lt; endl;
+}</code></pre>
+                    </div>
+
+                    <div class="comparison-box">
+                        <h4>Array vs Linked List:</h4>
+                        <table>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Array</th>
+                                <th>Linked List</th>
+                            </tr>
+                            <tr>
+                                <td>Memory</td>
+                                <td>Contiguous</td>
+                                <td>Non-contiguous</td>
+                            </tr>
+                            <tr>
+                                <td>Size</td>
+                                <td>Fixed</td>
+                                <td>Dynamic</td>
+                            </tr>
+                            <tr>
+                                <td>Access Time</td>
+                                <td>O(1)</td>
+                                <td>O(n)</td>
+                            </tr>
+                            <tr>
+                                <td>Insert at Beginning</td>
+                                <td>O(n)</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Memory Overhead</td>
+                                <td>Low</td>
+                                <td>High (pointers)</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="important-problems">
+                        <h4>Important Linked List Problems:</h4>
+                        <ul>
+                            <li>Reverse a Linked List</li>
+                            <li>Detect Cycle (Floyd's Algorithm)</li>
+                            <li>Find Middle Element</li>
+                            <li>Merge Two Sorted Lists</li>
+                            <li>Remove Nth Node from End</li>
+                            <li>Check if Palindrome</li>
+                            <li>Intersection of Two Lists</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stacks & Queues -->
+            <div class="theory-topic" id="stacks" data-topic-id="topic-stacks">
+                <div class="topic-header">
+                    <h2>📚 Stacks & Queues</h2>
+                    <button class="btn-icon" onclick="markTopicComplete('topic-stacks')">
+                        <span>✓</span>
+                    </button>
+                </div>
+
+                <div class="topic-content">
+                    <h3>Stack (LIFO - Last In First Out)</h3>
+                    <p>A stack is a linear data structure that follows the LIFO principle. Think of it like a stack of plates.</p>
+
+                    <div class="visual-example">
+                        <h4>Stack Operations:</h4>
+                        <div class="stack-visual">
+                            <div class="stack-operation">
+                                <div class="stack-container">
+                                    <div class="stack-element">30</div>
+                                    <div class="stack-element">20</div>
+                                    <div class="stack-element">10</div>
+                                </div>
+                                <div class="operation-label">Push(30)</div>
+                            </div>
+                            <div class="arrow">→</div>
+                            <div class="stack-operation">
+                                <div class="stack-container">
+                                    <div class="stack-element highlight">40</div>
+                                    <div class="stack-element">30</div>
+                                    <div class="stack-element">20</div>
+                                    <div class="stack-element">10</div>
+                                </div>
+                                <div class="operation-label">Push(40)</div>
+                            </div>
+                            <div class="arrow">→</div>
+                            <div class="stack-operation">
+                                <div class="stack-container">
+                                    <div class="stack-element">30</div>
+                                    <div class="stack-element">20</div>
+                                    <div class="stack-element">10</div>
+                                </div>
+                                <div class="operation-label">Pop() returns 40</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Stack Implementation:</h4>
+                        <pre><code>// Using STL Stack
+#include &lt;stack&gt;
+
+stack&lt;int&gt; st;
+
+// Push: O(1)
+st.push(10);
+st.push(20);
+st.push(30);
+
+// Pop: O(1)
+st.pop();  // Removes 30
+
+// Top: O(1)
+int top = st.top();  // Returns 20
+
+// Empty: O(1)
+bool isEmpty = st.empty();
+
+// Size: O(1)
+int size = st.size();</code></pre>
+                    </div>
+
+                    <h3>Queue (FIFO - First In First Out)</h3>
+                    <p>A queue is a linear data structure that follows the FIFO principle. Think of it like a line at a ticket counter.</p>
+
+                    <div class="visual-example">
+                        <h4>Queue Operations:</h4>
+                        <div class="queue-visual">
+                            <div class="queue-label">Front →</div>
+                            <div class="queue-element">10</div>
+                            <div class="queue-element">20</div>
+                            <div class="queue-element">30</div>
+                            <div class="queue-element">40</div>
+                            <div class="queue-label">← Rear</div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem;">Enqueue at Rear, Dequeue from Front</p>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Queue Implementation:</h4>
+                        <pre><code>// Using STL Queue
+#include &lt;queue&gt;
+
+queue&lt;int&gt; q;
+
+// Enqueue: O(1)
+q.push(10);
+q.push(20);
+q.push(30);
+
+// Dequeue: O(1)
+q.pop();  // Removes 10
+
+// Front: O(1)
+int front = q.front();  // Returns 20
+
+// Back: O(1)
+int back = q.back();  // Returns 30
+
+// Empty: O(1)
+bool isEmpty = q.empty();
+
+// Size: O(1)
+int size = q.size();</code></pre>
+                    </div>
+
+                    <div class="important-problems">
+                        <h4>Important Stack Problems:</h4>
+                        <ul>
+                            <li>Valid Parentheses</li>
+                            <li>Next Greater Element</li>
+                            <li>Implement Stack using Queues</li>
+                            <li>Min Stack (with O(1) min operation)</li>
+                            <li>Evaluate Postfix Expression</li>
+                            <li>Reverse a Stack</li>
+                        </ul>
+
+                        <h4>Important Queue Problems:</h4>
+                        <ul>
+                            <li>Implement Queue using Stacks</li>
+                            <li>Circular Queue Implementation</li>
+                            <li>First Non-Repeating Character in Stream</li>
+                            <li>Level Order Traversal (BFS)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complexity Analysis -->
+            <div class="theory-topic" id="complexity" data-topic-id="topic-complexity">
+                <div class="topic-header">
+                    <h2>⏱️ Time & Space Complexity</h2>
+                    <button class="btn-icon" onclick="markTopicComplete('topic-complexity')">
+                        <span>✓</span>
+                    </button>
+                </div>
+
+                <div class="topic-content">
+                    <h3>What is Complexity Analysis?</h3>
+                    <p>Complexity analysis helps us understand how an algorithm's performance scales with input size. It's crucial for writing efficient code.</p>
+
+                    <div class="concept-box">
+                        <h4>Big-O Notation:</h4>
+                        <p>Big-O describes the upper bound of time/space an algorithm takes. It focuses on the worst-case scenario.</p>
+                    </div>
+
+                    <div class="complexity-chart">
+                        <h4>Common Time Complexities (from best to worst):</h4>
+                        <table>
+                            <tr>
+                                <th>Notation</th>
+                                <th>Name</th>
+                                <th>Example</th>
+                                <th>n=100</th>
+                            </tr>
+                            <tr class="good">
+                                <td>O(1)</td>
+                                <td>Constant</td>
+                                <td>Array access, Hash lookup</td>
+                                <td>1</td>
+                            </tr>
+                            <tr class="good">
+                                <td>O(log n)</td>
+                                <td>Logarithmic</td>
+                                <td>Binary search</td>
+                                <td>7</td>
+                            </tr>
+                            <tr class="fair">
+                                <td>O(n)</td>
+                                <td>Linear</td>
+                                <td>Linear search, Array traversal</td>
+                                <td>100</td>
+                            </tr>
+                            <tr class="fair">
+                                <td>O(n log n)</td>
+                                <td>Linearithmic</td>
+                                <td>Merge sort, Quick sort</td>
+                                <td>700</td>
+                            </tr>
+                            <tr class="poor">
+                                <td>O(n²)</td>
+                                <td>Quadratic</td>
+                                <td>Bubble sort, Nested loops</td>
+                                <td>10,000</td>
+                            </tr>
+                            <tr class="poor">
+                                <td>O(2ⁿ)</td>
+                                <td>Exponential</td>
+                                <td>Recursive Fibonacci</td>
+                                <td>1.27 × 10³⁰</td>
+                            </tr>
+                            <tr class="poor">
+                                <td>O(n!)</td>
+                                <td>Factorial</td>
+                                <td>Permutations</td>
+                                <td>9.3 × 10¹⁵⁷</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Complexity Examples:</h4>
+                        <pre><code>// O(1) - Constant Time
+int getFirstElement(vector&lt;int&gt;&amp; arr) {
+    return arr[0];  // Always 1 operation
+}
+
+// O(n) - Linear Time
+int findMax(vector&lt;int&gt;&amp; arr) {
+    int max = arr[0];
+    for (int i = 1; i &lt; arr.size(); i++) {  // n iterations
+        if (arr[i] &gt; max) max = arr[i];
+    }
+    return max;
+}
+
+// O(log n) - Logarithmic Time
+int binarySearch(vector&lt;int&gt;&amp; arr, int target) {
+    int left = 0, right = arr.size() - 1;
+    while (left &lt;= right) {
+        int mid = left + (right - left) / 2;
+        if (arr[mid] == target) return mid;
+        if (arr[mid] &lt; target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;  // Divides search space by 2 each time
+}
+
+// O(n²) - Quadratic Time
+void printPairs(vector&lt;int&gt;&amp; arr) {
+    for (int i = 0; i &lt; arr.size(); i++) {      // n times
+        for (int j = 0; j &lt; arr.size(); j++) {  // n times
+            cout &lt;&lt; arr[i] &lt;&lt; ", " &lt;&lt; arr[j] &lt;&lt; endl;
+        }
+    }
+}
+
+// O(n log n) - Linearithmic Time
+void mergeSort(vector&lt;int&gt;&amp; arr) {
+    // Divides array log n times (like binary search)
+    // Each level does n work to merge
+    // Total: n * log n
+}</code></pre>
+                    </div>
+
+                    <div class="tips-box">
+                        <h4>💡 Tips for Analyzing Complexity:</h4>
+                        <ul>
+                            <li><strong>Drop constants:</strong> O(2n) becomes O(n)</li>
+                            <li><strong>Drop lower terms:</strong> O(n² + n) becomes O(n²)</li>
+                            <li><strong>Nested loops:</strong> Usually multiply complexities</li>
+                            <li><strong>Consecutive loops:</strong> Add complexities (then drop lower terms)</li>
+                            <li><strong>Recursion:</strong> Draw recursion tree to analyze</li>
+                        </ul>
+                    </div>
+
+                    <h3>Space Complexity</h3>
+                    <p>Space complexity measures the total memory an algorithm uses, including input space and auxiliary space.</p>
+
+                    <div class="code-example">
+                        <h4>Space Complexity Examples:</h4>
+                        <pre><code>// O(1) Space - Constant Space
+int sum(int a, int b) {
+    return a + b;  // Only stores result
+}
+
+// O(n) Space - Linear Space
+vector&lt;int&gt; createCopy(vector&lt;int&gt;&amp; arr) {
+    vector&lt;int&gt; copy = arr;  // Stores n elements
+    return copy;
+}
+
+// O(n) Space - Recursion Stack
+int fibonacci(int n) {
+    if (n &lt;= 1) return n;
+    return fibonacci(n-1) + fibonacci(n-2);
+    // Maximum recursion depth is n
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OOP Concepts -->
+            <div class="theory-topic" id="oop" data-topic-id="topic-oop">
+                <div class="topic-header">
+                    <h2>🎯 Object-Oriented Programming (OOP)</h2>
+                    <button class="btn-icon" onclick="markTopicComplete('topic-oop')">
+                        <span>✓</span>
+                    </button>
+                </div>
+
+                <div class="topic-content">
+                    <h3>Four Pillars of OOP</h3>
+
+                    <div class="oop-pillars">
+                        <div class="pillar-card">
+                            <h4>1. Encapsulation</h4>
+                            <p>Bundling data and methods that operate on that data within a single unit (class). Hide internal details and expose only necessary information.</p>
+                            <div class="code-example">
+                                <pre><code>class BankAccount {
+private:
+    double balance;  // Hidden from outside
+    
+public:
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+    
+    double getBalance() {
+        return balance;
+    }
+};</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="pillar-card">
+                            <h4>2. Abstraction</h4>
+                            <p>Hiding complex implementation details and showing only essential features. Focus on "what" rather than "how".</p>
+                            <div class="code-example">
+                                <pre><code>// Abstract class
+class Shape {
+public:
+    virtual double area() = 0;  // Pure virtual
+    virtual void draw() = 0;
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+    
+public:
+    double area() override {
+        return 3.14 * radius * radius;
+    }
+    
+    void draw() override {
+        // Drawing implementation
+    }
+};</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="pillar-card">
+                            <h4>3. Inheritance</h4>
+                            <p>A mechanism where a new class derives properties and behaviors from an existing class. Promotes code reusability.</p>
+                            <div class="code-example">
+                                <pre><code>class Animal {
+protected:
+    string name;
+    
+public:
+    void eat() {
+        cout &lt;&lt; "Eating..." &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal {
+public:
+    void bark() {
+        cout &lt;&lt; "Woof!" &lt;&lt; endl;
+    }
+};
+
+// Dog inherits eat() from Animal</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="pillar-card">
+                            <h4>4. Polymorphism</h4>
+                            <p>The ability of objects to take multiple forms. Same interface, different implementations.</p>
+                            <div class="code-example">
+                                <pre><code>class Animal {
+public:
+    virtual void sound() {
+        cout &lt;&lt; "Animal sound" &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal {
+public:
+    void sound() override {
+        cout &lt;&lt; "Bark!" &lt;&lt; endl;
+    }
+};
+
+class Cat : public Animal {
+public:
+    void sound() override {
+        cout &lt;&lt; "Meow!" &lt;&lt; endl;
+    }
+};
+
+// Runtime polymorphism
+Animal* animal = new Dog();
+animal-&gt;sound();  // Outputs: Bark!</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept-box">
+                        <h4>Access Specifiers:</h4>
+                        <table>
+                            <tr>
+                                <th>Specifier</th>
+                                <th>Same Class</th>
+                                <th>Derived Class</th>
+                                <th>Outside Class</th>
+                            </tr>
+                            <tr>
+                                <td>public</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td>protected</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✗</td>
+                            </tr>
+                            <tr>
+                                <td>private</td>
+                                <td>✓</td>
+                                <td>✗</td>
+                                <td>✗</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="important-concepts">
+                        <h4>Other Important OOP Concepts:</h4>
+                        <ul>
+                            <li><strong>Constructor:</strong> Special method called when object is created</li>
+                            <li><strong>Destructor:</strong> Called when object is destroyed</li>
+                            <li><strong>Method Overloading:</strong> Same method name, different parameters</li>
+                            <li><strong>Method Overriding:</strong> Redefining parent class method in child class</li>
+                            <li><strong>Virtual Functions:</strong> Enable runtime polymorphism</li>
+                            <li><strong>Abstract Class:</strong> Cannot be instantiated, has pure virtual functions</li>
+                            <li><strong>Interface:</strong> Pure abstract class with only virtual functions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Reference Section -->
+            <div class="quick-reference">
+                <h2>📌 Quick Reference Cheat Sheet</h2>
+                
+                <div class="cheat-grid">
+                    <div class="cheat-card">
+                        <h4>Sorting Algorithms</h4>
+                        <ul>
+                            <li>Bubble Sort: O(n²)</li>
+                            <li>Selection Sort: O(n²)</li>
+                            <li>Insertion Sort: O(n²)</li>
+                            <li>Merge Sort: O(n log n)</li>
+                            <li>Quick Sort: O(n log n) avg</li>
+                            <li>Heap Sort: O(n log n)</li>
+                        </ul>
+                    </div>
+
+                    <div class="cheat-card">
+                        <h4>Searching Algorithms</h4>
+                        <ul>
+                            <li>Linear Search: O(n)</li>
+                            <li>Binary Search: O(log n)</li>
+                            <li>Jump Search: O(√n)</li>
+                            <li>Interpolation Search: O(log log n)</li>
+                        </ul>
+                    </div>
+
+                    <div class="cheat-card">
+                        <h4>Tree Traversals</h4>
+                        <ul>
+                            <li>Inorder: Left → Root → Right</li>
+                            <li>Preorder: Root → Left → Right</li>
+                            <li>Postorder: Left → Right → Root</li>
+                            <li>Level Order: BFS</li>
+                        </ul>
+                    </div>
+
+                    <div class="cheat-card">
+                        <h4>Graph Algorithms</h4>
+                        <ul>
+                            <li>BFS: O(V + E)</li>
+                            <li>DFS: O(V + E)</li>
+                            <li>Dijkstra: O((V+E) log V)</li>
+                            <li>Topological Sort: O(V + E)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Deloitte Interview Prep</h4>
+                    <p>Your complete guide to Deloitte campus recruitment at SRMIST Chennai.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="coding.html">Coding Problems</a></li>
+                        <li><a href="hr-questions.html">HR Questions</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Deloitte Interview Preparation. Educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="theory-script.js"></script>
+</body>
+</html>

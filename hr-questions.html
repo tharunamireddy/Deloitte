@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Questions - Deloitte Interview Prep</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="hr-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Deloitte Prep</h2>
+                <span class="nav-subtitle">SRMIST Chennai</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coding.html">Coding Problems</a></li>
+                <li><a href="hr-questions.html" class="active">HR Questions</a></li>
+                <li><a href="theory.html">Theory & DSA</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>HR & Behavioral Questions</h1>
+            <p>Master common Deloitte HR questions with STAR method examples and sample answers</p>
+        </div>
+    </section>
+
+    <!-- STAR Method Explanation -->
+    <section class="section">
+        <div class="container">
+            <div class="star-method-card">
+                <h2>📋 The STAR Method</h2>
+                <p>Use the STAR method to structure your behavioral interview answers effectively:</p>
+                <div class="star-grid">
+                    <div class="star-item">
+                        <div class="star-icon">S</div>
+                        <h3>Situation</h3>
+                        <p>Set the scene and give necessary context</p>
+                    </div>
+                    <div class="star-item">
+                        <div class="star-icon">T</div>
+                        <h3>Task</h3>
+                        <p>Describe the challenge and expectations</p>
+                    </div>
+                    <div class="star-item">
+                        <div class="star-icon">A</div>
+                        <h3>Action</h3>
+                        <p>Explain what you did and how</p>
+                    </div>
+                    <div class="star-item">
+                        <div class="star-icon">R</div>
+                        <h3>Result</h3>
+                        <p>Share the outcomes and what you learned</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HR Questions -->
+    <section class="section section-alt">
+        <div class="container">
+            
+            <!-- Question 1 -->
+            <div class="hr-question-card" data-id="hr-1">
+                <div class="question-header">
+                    <h3 class="question-title">1. Tell me about yourself</h3>
+                    <div class="question-actions">
+                        <button class="btn-icon" onclick="toggleAnswer('hr-1')" title="Show/Hide Answer">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markHRPrepared('hr-1')" title="Mark as Prepared">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-tips">
+                    <h4>💡 Tips:</h4>
+                    <ul>
+                        <li>Keep it professional and concise (2-3 minutes)</li>
+                        <li>Follow a structure: Education → Skills → Experience → Why Deloitte</li>
+                        <li>Highlight relevant achievements</li>
+                        <li>End with your career goals aligned with Deloitte</li>
+                    </ul>
+                </div>
+
+                <div class="answer hidden" id="answer-hr-1">
+                    <h4>📝 Sample Answer:</h4>
+                    <div class="sample-answer">
+                        <p>"I'm currently pursuing my [Degree] in [Branch] from SRMIST Chennai, where I've maintained a CGPA of [X.X]. Throughout my academic journey, I've developed a strong foundation in programming languages like Java, Python, and C++, along with expertise in data structures and algorithms.</p>
+                        
+                        <p>I've worked on several notable projects, including [Project Name], where I [brief achievement]. This experience enhanced my problem-solving skills and taught me the importance of writing clean, efficient code.</p>
+                        
+                        <p>I'm particularly interested in technology consulting because it combines my technical skills with business problem-solving. Deloitte's reputation for innovation and its work with Fortune 500 companies aligns perfectly with my career aspirations. I'm eager to contribute to impactful projects while continuously learning from industry experts.</p>
+                        
+                        <p>Beyond academics, I've been active in [clubs/activities], which has helped me develop strong teamwork and leadership skills."</p>
+                    </div>
+
+                    <h4>🎯 Key Points to Remember:</h4>
+                    <ul class="key-points-list">
+                        <li>Start with current status (student at SRMIST)</li>
+                        <li>Mention technical skills relevant to Deloitte</li>
+                        <li>Highlight 1-2 significant projects or achievements</li>
+                        <li>Express genuine interest in Deloitte and consulting</li>
+                        <li>Keep it conversational, not robotic</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="hr-question-card" data-id="hr-2">
+                <div class="question-header">
+                    <h3 class="question-title">2. Why Deloitte?</h3>
+                    <div class="question-actions">
+                        <button class="btn-icon" onclick="toggleAnswer('hr-2')">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markHRPrepared('hr-2')">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-tips">
+                    <h4>💡 Tips:</h4>
+                    <ul>
+                        <li>Research Deloitte's values, culture, and recent projects</li>
+                        <li>Mention specific aspects that attract you</li>
+                        <li>Connect Deloitte's offerings with your career goals</li>
+                        <li>Show genuine enthusiasm</li>
+                    </ul>
+                </div>
+
+                <div class="answer hidden" id="answer-hr-2">
+                    <h4>📝 Sample Answer:</h4>
+                    <div class="sample-answer">
+                        <p>"I'm drawn to Deloitte for several compelling reasons. First, Deloitte is globally recognized as a leader in professional services and technology consulting. The opportunity to work with diverse clients across various industries would provide invaluable exposure and accelerate my professional growth.</p>
+                        
+                        <p>I'm particularly impressed by Deloitte's commitment to innovation, especially in areas like AI, cloud computing, and digital transformation. Your recent work on [mention a specific Deloitte project or initiative if you know] demonstrates the kind of cutting-edge projects I want to be part of.</p>
+                        
+                        <p>Additionally, Deloitte's emphasis on continuous learning through Deloitte University and various training programs aligns perfectly with my goal to constantly develop new skills. The collaborative culture and focus on employee development make Deloitte an ideal place to start my career.</p>
+                        
+                        <p>Finally, I'm excited about the prospect of making a meaningful impact on real business challenges while working alongside some of the brightest minds in the industry."</p>
+                    </div>
+
+                    <h4>🎯 Key Points to Remember:</h4>
+                    <ul class="key-points-list">
+                        <li>Mention Deloitte's market position and reputation</li>
+                        <li>Reference specific Deloitte values or initiatives</li>
+                        <li>Highlight learning and growth opportunities</li>
+                        <li>Show you've done research about the company</li>
+                        <li>Connect your goals with what Deloitte offers</li>
+                    </ul>
+
+                    <h4>📚 Research Points:</h4>
+                    <div class="research-box">
+                        <p><strong>About Deloitte:</strong></p>
+                        <ul>
+                            <li>One of the "Big Four" accounting firms</li>
+                            <li>Services: Audit, Consulting, Tax, Advisory</li>
+                            <li>Present in 150+ countries</li>
+                            <li>Focus areas: Digital transformation, AI, Cloud, Cybersecurity</li>
+                            <li>Core values: Integrity, Outstanding value, Commitment to each other</li>
+                            <li>Known for strong training and career development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="hr-question-card" data-id="hr-3">
+                <div class="question-header">
+                    <h3 class="question-title">3. What are your strengths and weaknesses?</h3>
+                    <div class="question-actions">
+                        <button class="btn-icon" onclick="toggleAnswer('hr-3')">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markHRPrepared('hr-3')">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-tips">
+                    <h4>💡 Tips:</h4>
+                    <ul>
+                        <li>Choose strengths relevant to the role</li>
+                        <li>Provide specific examples for each strength</li>
+                        <li>For weaknesses, choose something genuine but not critical</li>
+                        <li>Always mention how you're working to improve the weakness</li>
+                    </ul>
+                </div>
+
+                <div class="answer hidden" id="answer-hr-3">
+                    <h4>📝 Sample Answer - Strengths:</h4>
+                    <div class="sample-answer">
+                        <p><strong>1. Problem-Solving:</strong> "One of my key strengths is analytical problem-solving. During a recent project, I identified an inefficiency in our data processing algorithm that was causing delays. I researched alternative approaches, implemented a more efficient solution, and reduced processing time by 40%."</p>
+                        
+                        <p><strong>2. Adaptability:</strong> "I adapt quickly to new technologies and environments. When my team needed to shift from Java to Python for a project, I learned Python fundamentals within a week and was contributing effectively to the codebase shortly after."</p>
+                        
+                        <p><strong>3. Team Collaboration:</strong> "I work well in teams and believe in collaborative success. In our college project, I took the initiative to organize daily stand-ups and create a shared knowledge base, which improved our team's productivity and helped us deliver ahead of schedule."</p>
+                    </div>
+
+                    <h4>📝 Sample Answer - Weakness:</h4>
+                    <div class="sample-answer">
+                        <p>"One area I'm actively working on is public speaking. While I'm comfortable in small group discussions, presenting to larger audiences used to make me nervous. I recognized this and have been deliberately stepping out of my comfort zone."</p>
+                        
+                        <p>"I've volunteered to present in class seminars and joined a speaking club at college. I've already seen improvement in my confidence and delivery. Recently, I presented our capstone project to a panel of professors and industry experts, and the experience was significantly less stressful than it would have been a year ago."</p>
+                        
+                        <p>"I view this as an ongoing journey, and I'm committed to continuing this development, especially since effective communication is crucial in consulting."</p>
+                    </div>
+
+                    <h4>🎯 Good Strengths to Mention:</h4>
+                    <ul class="key-points-list">
+                        <li>Problem-solving and analytical thinking</li>
+                        <li>Quick learner / Adaptability</li>
+                        <li>Team collaboration</li>
+                        <li>Attention to detail</li>
+                        <li>Time management</li>
+                        <li>Technical proficiency</li>
+                    </ul>
+
+                    <h4>⚠️ Weaknesses to Avoid:</h4>
+                    <ul class="key-points-list">
+                        <li>Don't mention critical skills for the role</li>
+                        <li>Avoid clichés like "I'm a perfectionist"</li>
+                        <li>Don't say you have no weaknesses</li>
+                        <li>Don't mention personal character flaws</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="hr-question-card" data-id="hr-4">
+                <div class="question-header">
+                    <h3 class="question-title">4. Describe a time when you faced a challenge or conflict</h3>
+                    <div class="question-actions">
+                        <button class="btn-icon" onclick="toggleAnswer('hr-4')">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markHRPrepared('hr-4')">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-tips">
+                    <h4>💡 Tips:</h4>
+                    <ul>
+                        <li>Use the STAR method</li>
+                        <li>Choose a real example with a positive outcome</li>
+                        <li>Focus on your actions and problem-solving</li>
+                        <li>Show maturity in handling conflicts</li>
+                    </ul>
+                </div>
+
+                <div class="answer hidden" id="answer-hr-4">
+                    <h4>📝 Sample Answer (STAR Method):</h4>
+                    <div class="star-answer">
+                        <div class="star-section">
+                            <h5>Situation:</h5>
+                            <p>"During my third year, I was part of a four-member team working on our major project - a web application for student resource management. Two weeks before the deadline, we discovered that two team members had implemented conflicting approaches for the database schema, and neither solution was complete."</p>
+                        </div>
+                        
+                        <div class="star-section">
+                            <h5>Task:</h5>
+                            <p>"As the team coordinator, I needed to resolve this conflict quickly, merge the best aspects of both approaches, and ensure we met our deadline without compromising quality."</p>
+                        </div>
+                        
+                        <div class="star-section">
+                            <h5>Action:</h5>
+                            <p>"First, I organized an emergency team meeting where both members presented their approaches without interruption. I encouraged constructive discussion rather than defensiveness. We analyzed the pros and cons of each design together.</p>
+                            
+                            <p>I then proposed a hybrid solution that incorporated the best features of both designs. I created a detailed implementation plan with clear responsibilities and daily check-ins. To prevent further conflicts, I set up a shared documentation system where all major decisions had to be documented and reviewed by the team before implementation."</p>
+                        </div>
+                        
+                        <div class="star-section">
+                            <h5>Result:</h5>
+                            <p>"We successfully implemented the hybrid solution and completed the project one day ahead of schedule. The application worked smoothly and received an A grade. More importantly, the experience taught me valuable lessons about communication, conflict resolution, and the importance of early coordination. The team members later thanked me for handling the situation professionally."</p>
+                        </div>
+                    </div>
+
+                    <h4>🎯 Key Takeaways:</h4>
+                    <ul class="key-points-list">
+                        <li>Stay calm and objective during conflicts</li>
+                        <li>Listen to all perspectives before acting</li>
+                        <li>Focus on solutions, not blame</li>
+                        <li>Document important decisions</li>
+                        <li>Turn challenges into learning opportunities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="hr-question-card" data-id="hr-5">
+                <div class="question-header">
+                    <h3 class="question-title">5. Where do you see yourself in 5 years?</h3>
+                    <div class="question-actions">
+                        <button class="btn-icon" onclick="toggleAnswer('hr-5')">
+                            <span>💡</span>
+                        </button>
+                        <button class="btn-icon" onclick="markHRPrepared('hr-5')">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-tips">
+                    <h4>💡 Tips:</h4>
+                    <ul>
+                        <li>Show ambition but be realistic</li>
+                        <li>Align your goals with Deloitte's career path</li>
+                        <li>Emphasize learning and growth</li>
+                        <li>Avoid mentioning specific job titles</li>
+                    </ul>
+                </div>
+
+                <div class="answer hidden" id="answer-hr-5">
+                    <h4>📝 Sample Answer:</h4>
+                    <div class="sample-answer">
+                        <p>"In five years, I see myself as a well-rounded technology consultant with deep expertise in my chosen domain. Starting at Deloitte, I plan to spend my first year building a strong foundation by working on diverse projects and learning from experienced professionals."</p>
+                        
+                        <p>"By year three, I aim to be independently managing smaller projects or modules within larger engagements, taking on more client-facing responsibilities. I'd like to develop specialization in areas like cloud computing or AI, which align with Deloitte's focus areas and industry trends."</p>
+                        
+                        <p>"By year five, I hope to be leading project teams and mentoring junior consultants, while also potentially earning relevant certifications like AWS Solutions Architect or similar credentials. I want to be someone clients trust for both technical expertise and business insight."</p>
+                        
+                        <p>"Throughout this journey, I'm committed to continuous learning - whether through formal training, certifications, or learning from every project. I believe Deloitte's structured career progression and focus on employee development make it the ideal place to achieve these goals."</p>
+                    </div>
+
+                    <h4>🎯 Key Points to Remember:</h4>
+                    <ul class="key-points-list">
+                        <li>Show you've thought about your career path</li>
+                        <li>Emphasize growth within the company</li>
+                        <li>Mention skill development and learning</li>
+                        <li>Balance ambition with realism</li>
+                        <li>Connect your goals to company opportunities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- More Questions Quick List -->
+            <div class="quick-questions-section">
+                <h2>📝 More Common HR Questions</h2>
+                <p>Prepare answers for these additional questions using the STAR method:</p>
+                
+                <div class="quick-questions-grid">
+                    <div class="quick-question">
+                        <h4>6. Describe a leadership experience</h4>
+                        <p>Share a time you led a team or took initiative</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>7. Tell me about a failure</h4>
+                        <p>Discuss what went wrong and what you learned</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>8. How do you handle pressure/deadlines?</h4>
+                        <p>Describe your time management and stress handling</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>9. Describe your biggest achievement</h4>
+                        <p>Academic, technical, or extracurricular success</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>10. Why should we hire you?</h4>
+                        <p>Highlight unique skills and cultural fit</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>11. What motivates you?</h4>
+                        <p>Share genuine drivers aligned with consulting</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>12. Tell me about a time you worked in a team</h4>
+                        <p>Demonstrate collaboration and teamwork skills</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>13. How do you handle criticism?</h4>
+                        <p>Show maturity and growth mindset</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>14. Describe a time you went above and beyond</h4>
+                        <p>Show initiative and dedication</p>
+                    </div>
+                    
+                    <div class="quick-question">
+                        <h4>15. Do you have any questions for us?</h4>
+                        <p>Always prepare 2-3 thoughtful questions!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions to Ask -->
+            <div class="ask-interviewer-section">
+                <h2>❓ Questions to Ask the Interviewer</h2>
+                <p>Always have questions ready - it shows interest and engagement!</p>
+                
+                <div class="questions-categories">
+                    <div class="question-category">
+                        <h4>About the Role:</h4>
+                        <ul>
+                            <li>What does a typical day look like for someone in this position?</li>
+                            <li>What are the immediate projects I would be working on?</li>
+                            <li>How is success measured in this role?</li>
+                            <li>What technologies or tools does the team primarily use?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="question-category">
+                        <h4>About the Team:</h4>
+                        <ul>
+                            <li>Can you tell me about the team I'd be working with?</li>
+                            <li>What's the team structure and collaboration style?</li>
+                            <li>How does the team handle knowledge sharing?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="question-category">
+                        <h4>About Growth:</h4>
+                        <ul>
+                            <li>What learning and development opportunities are available?</li>
+                            <li>How does Deloitte support career progression for freshers?</li>
+                            <li>Are there mentorship programs for new joiners?</li>
+                            <li>What certifications does Deloitte encourage or sponsor?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="question-category">
+                        <h4>About Culture:</h4>
+                        <ul>
+                            <li>How would you describe the company culture?</li>
+                            <li>What do you enjoy most about working at Deloitte?</li>
+                            <li>How does Deloitte maintain work-life balance?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Deloitte Interview Prep</h4>
+                    <p>Your complete guide to Deloitte campus recruitment at SRMIST Chennai.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="coding.html">Coding Problems</a></li>
+                        <li><a href="theory.html">Theory</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Deloitte Interview Preparation. Educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="hr-script.js"></script>
+</body>
+</html>
